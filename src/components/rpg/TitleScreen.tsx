@@ -30,6 +30,7 @@ export default function TitleScreen() {
 
   return (
     <header className="title-screen">
+      <div className="title-stars" aria-hidden />
       <div className="title-art" aria-hidden />
       <div className="title-name">
         <h1>Kent Tasic</h1>
