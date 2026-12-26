@@ -9,16 +9,49 @@
   --forest: #1f5a45;
   --roof: #b93a26;
   --gold: #ffd43b;
+
+  --text: var(--ink);
+  --accent: var(--roof);
+  --link: #155a96;
+  --muted: #54617a;
+  --chip: #f1dfae;
+  --water: #1b6fb8;
+  --button: #1b6fb8;
+  --button-hover: #155a96;
+  --on-grass: var(--ink);
+  --title-sky: #2583e2;
+  --title-ground: #5f9a3f;
+  color-scheme: light;
+}
+
+:root[data-theme="night"] {
+  --paper: #1e2a4d;
+  --ink: #0a1024;
+  --text: #f6edcf;
+  --accent: #ffab7d;
+  --link: #9fd0ff;
+  --muted: #a9b6d6;
+  --chip: #33426f;
+  --grass: #1d4a3c;
+  --forest: #12302f;
+  --water: #14284f;
+  --button: #2f62a8;
+  --button-hover: #3b74c2;
+  --on-grass: #f6edcf;
+  --title-sky: #0d3680;
+  --title-ground: #224024;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-bottom: 5rem;
 }
 
 body {
   margin: 0;
   background: var(--grass);
-  color: var(--ink);
+  color: var(--on-grass);
   font: 1.5rem/1.25 var(--font-text), monospace;
 }
 
@@ -32,7 +65,7 @@ h4 {
 }
 
 :focus-visible {
-  outline: 4px solid var(--roof);
+  outline: 4px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -43,6 +76,7 @@ h4 {
   z-index: 5;
   padding: 0.5rem 1rem;
   background: var(--paper);
+  color: var(--text);
 }
 .skip-link:focus {
   top: 1rem;
@@ -51,6 +85,7 @@ h4 {
 /* The classic RPG text box: paper, ink line, paper gap, ink line, cut corners. */
 .window {
   background: var(--paper);
+  color: var(--text);
   padding: 1.25rem;
   margin: 8px;
   box-shadow:
@@ -65,7 +100,7 @@ h4 {
 .button {
   display: inline-block;
   padding: 0.6rem 1rem;
-  background: #1b6fb8;
+  background: var(--button);
   color: #fff;
   border: 0;
   cursor: pointer;
@@ -76,14 +111,14 @@ h4 {
     4px 0 0 0 var(--ink);
 }
 .button:hover {
-  background: #155a96;
+  background: var(--button-hover);
 }
 .button:active {
   transform: translateY(4px);
 }
 .button-gold {
   background: var(--gold);
-  color: var(--ink);
+  color: #1d2b45;
 }
 .button-gold:hover {
   background: #ffe173;
@@ -97,6 +132,7 @@ h4 {
   justify-content: space-between;
   min-height: 100svh;
   padding: clamp(1rem, 4vw, 3rem);
+  padding-bottom: 4.5rem;
   gap: 2rem;
   isolation: isolate;
 }
@@ -106,6 +142,21 @@ h4 {
   z-index: -1;
   background: url("/images/rpg-background.jpg") 70% 60% / cover no-repeat;
   image-rendering: pixelated;
+}
+[data-theme="night"] .title-art {
+  /* Moonlight: a blue tint multiplied over the day picture. */
+  background-color: #5c6a90;
+  background-blend-mode: multiply;
+}
+.theme-toggle {
+  position: absolute;
+  top: clamp(1rem, 4vw, 2.5rem);
+  right: clamp(1rem, 4vw, 3rem);
+  min-height: 44px;
+}
+[data-theme="night"] .when-day,
+:root:not([data-theme="night"]) .when-night {
+  display: none;
 }
 .title-name h1 {
   font-size: clamp(1.75rem, 5vw, 4rem);
@@ -147,7 +198,7 @@ h4 {
   min-height: 44px;
   padding: 0 0.75rem;
   cursor: pointer;
-  color: var(--roof);
+  color: var(--accent);
 }
 .menu {
   display: grid;
@@ -163,7 +214,7 @@ h4 {
   content: "▶";
   width: 2rem;
   font-size: 1rem;
-  color: var(--roof);
+  color: var(--accent);
   visibility: hidden;
 }
 .menu a:hover::before,
@@ -195,11 +246,8 @@ h4 {
   color: #fff;
 }
 .land-sky {
-  background: #1b6fb8;
+  background: var(--water);
   color: #fff;
-}
-.land .window {
-  color: var(--ink);
 }
 .inner {
   max-width: 70rem;
@@ -234,7 +282,7 @@ h4 {
 }
 .quest h4 {
   font-size: 1rem;
-  color: var(--roof);
+  color: var(--accent);
 }
 .quest-main h4 {
   font-size: 1.5rem;
@@ -248,7 +296,7 @@ h4 {
 }
 .quest dt {
   display: inline;
-  color: #54617a;
+  color: var(--muted);
 }
 .quest dt::after {
   content: ": ";
@@ -266,7 +314,7 @@ h4 {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #155a96;
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -292,7 +340,7 @@ h4 {
 }
 .window li {
   padding: 0 0.5rem;
-  background: #f1dfae;
+  background: var(--chip);
 }
 
 /* Mini game */
@@ -347,26 +395,60 @@ h4 {
   padding: 4px;
 }
 .foot {
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem 5.5rem;
   text-align: center;
   background: var(--ink);
   color: #fff;
 }
 
+/* Grass and cat along the bottom of the screen. Clicks go through, except on the cat. */
+.meadow {
+  position: fixed;
+  inset: auto 0 0;
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.meadow canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 180px;
+  image-rendering: pixelated;
+}
+.meadow button {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 54px;
+  height: 44px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 @media (max-width: 760px) {
+  .theme-toggle {
+    top: 3.9rem;
+    font-size: 1.25rem;
+    padding: 0 0.5rem;
+  }
+  .title-name p {
+    font-size: 1.25rem;
+  }
   .title-screen {
-    background: linear-gradient(#2583e2 50%, #5f9a3f 50%);
+    background: linear-gradient(var(--title-sky) 50%, var(--title-ground) 50%);
     gap: 0;
   }
   .title-art {
-    top: 5.5rem;
+    top: 7rem;
     bottom: auto;
-    height: 48svh;
+    height: 44svh;
     background-position: 88% 0;
   }
   .title-boxes {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 41svh;
+    margin-top: 37svh;
   }
   .talk p,
   .quest-main > p {

@@ -1,6 +1,7 @@
 "use client";
 
 import { type KeyboardEvent, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const LINES = [
   "Welcome, traveler! I'm Kent, a web and mobile developer from Bohol, Philippines.",
@@ -34,6 +35,7 @@ export default function TitleScreen() {
         <h1>Kent Tasic</h1>
         <p>Web and mobile developer</p>
       </div>
+      <ThemeToggle />
       <div className="title-boxes">
         <div className="window talk">
           <p aria-live="polite">{LINES[line]}</p>

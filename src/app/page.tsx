@@ -1,4 +1,5 @@
 import CoinGame from "@/components/rpg/CoinGame";
+import Meadow from "@/components/rpg/Meadow";
 import QuestCard from "@/components/rpg/QuestCard";
 import TitleScreen from "@/components/rpg/TitleScreen";
 import {
@@ -103,6 +104,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="foot">Kent Edilbert T. Tasic, Bohol, Philippines</footer>
+      <Meadow />
     </>
   );
 }
