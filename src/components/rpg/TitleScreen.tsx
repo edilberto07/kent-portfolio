@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import VillageMap from "./VillageMap";
 
 const LINES = [
   "Welcome, traveler! I'm Kent, a web and mobile developer from Bohol, Philippines.",
@@ -18,13 +19,14 @@ const MENU = [
 
 export default function TitleScreen() {
   const [line, setLine] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
   const moveInMenu = (event: KeyboardEvent<HTMLElement>) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    const links = [...event.currentTarget.querySelectorAll("a")];
-    const now = links.indexOf(document.activeElement as HTMLAnchorElement);
+    const links = [...event.currentTarget.querySelectorAll<HTMLElement>("a, button")];
+    const now = links.indexOf(document.activeElement as HTMLElement);
     links[(now + step + links.length) % links.length].focus();
   };
 
@@ -51,6 +53,9 @@ export default function TitleScreen() {
           </button>
         </div>
         <nav className="window menu" aria-label="Main" onKeyDown={moveInMenu}>
+          <button type="button" onClick={() => setPlaying(true)}>
+            Start adventure
+          </button>
           {MENU.map((item) => (
             <a key={item.href} href={item.href}>
               {item.label}
@@ -58,6 +63,7 @@ export default function TitleScreen() {
           ))}
         </nav>
       </div>
+      {playing && <VillageMap onClose={() => setPlaying(false)} />}
     </header>
   );
 }
