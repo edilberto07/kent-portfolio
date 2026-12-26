@@ -6,7 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 const LINES = [
   "Welcome, traveler! I'm Kent, a web and mobile developer from Bohol, Philippines.",
   "I like to try things: web apps, mobile apps, small games, even a little robot.",
-  "I build with the help of AI tools, and I'm still learning. Pick where to go!",
+  "I'm still learning, and every project teaches me something. Pick where to go!",
 ];
 
 const MENU = [

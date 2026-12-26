@@ -51,7 +51,7 @@ export const soloQuests: Quest[] = [
   {
     title: "Edokuro",
     about:
-      "My Roblox games: a co-op horror game and an anime RPG, both in development. Made with a lot of AI help.",
+      "My Roblox games: a co-op horror game and an anime RPG, both in development.",
     role: "Idea, design and testing",
     stack: "Roblox, AI tools",
     links: [{ label: "Visit Edokuro", href: "https://github.com/edokuro" }],
