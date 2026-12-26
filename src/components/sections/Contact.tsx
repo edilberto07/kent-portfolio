@@ -20,15 +20,15 @@ const contactChannels = [
   {
     id: "email",
     label: "EMAIL",
-    value: "your.email@example.com", // TODO: Replace with your email
-    href: "mailto:your.email@example.com", // TODO: Replace with your email
+    value: "kentedilbert.tasic1@gmail.com",
+    href: "mailto:kentedilbert.tasic1@gmail.com",
     icon: <Mail className="h-4 w-4" aria-hidden />,
   },
   {
     id: "github",
     label: "GITHUB",
-    value: "github.com/yourusername", // TODO: Replace with your GitHub username
-    href: "https://github.com/yourusername", // TODO: Replace with your GitHub URL
+    value: "github.com/edilberto07",
+    href: "https://github.com/edilberto07",
     icon: (
       <span className="font-mono text-xs font-bold tracking-wider" aria-hidden>
         GH
@@ -38,11 +38,22 @@ const contactChannels = [
   {
     id: "linkedin",
     label: "LINKEDIN",
-    value: "linkedin.com/in/yourprofile", // TODO: Replace with your LinkedIn handle
-    href: "https://linkedin.com/in/yourprofile", // TODO: Replace with your LinkedIn URL
+    value: "Kent Edilbert Tasic",
+    href: "https://www.linkedin.com/in/kent-edilbert-tasic-a19a52458/",
     icon: (
       <span className="font-mono text-xs font-bold tracking-wider" aria-hidden>
         LI
+      </span>
+    ),
+  },
+  {
+    id: "facebook",
+    label: "FACEBOOK",
+    value: "Kent Edilbert T. Tasic",
+    href: "https://www.facebook.com/kent.tasic.5/",
+    icon: (
+      <span className="font-mono text-xs font-bold tracking-wider" aria-hidden>
+        FB
       </span>
     ),
   },

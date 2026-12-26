@@ -11,19 +11,19 @@ const socialLinks = [
     id: "github",
     label: "GitHub",
     abbrev: "GH",
-    href: "https://github.com/yourusername", // TODO: Replace with your GitHub URL
+    href: "https://github.com/edilberto07",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     abbrev: "LI",
-    href: "https://linkedin.com/in/yourprofile", // TODO: Replace with your LinkedIn URL
+    href: "https://www.linkedin.com/in/kent-edilbert-tasic-a19a52458/",
   },
   {
     id: "facebook",
     label: "Facebook",
     abbrev: "FB",
-    href: "https://facebook.com/yourprofile", // TODO: Replace with your Facebook URL
+    href: "https://www.facebook.com/kent.tasic.5/",
   },
 ] as const;
 
